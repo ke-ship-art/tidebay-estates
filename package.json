@@ -1,0 +1,11 @@
+{
+  "name": "tidebay-estates",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "sync": "node scripts/sync.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test:browser": "node scripts/browser-check.mjs"
+  }
+}

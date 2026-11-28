@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="潮湾地产，原创单机地产棋盘游戏。">
+  <meta name="color-scheme" content="light">
+  <title>潮湾地产 · 单机桌游</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/table.css">
+  <link rel="stylesheet" href="./assets/strategy.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand" aria-label="潮湾地产"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">潮湾地产</span></div>
+      <div class="turn-bar"><span class="round" id="round"></span><span id="match-info"></span><div class="season-readout"><button id="season-badge" type="button" aria-expanded="false" aria-controls="season-note"><span id="season-icon" aria-hidden="true"></span><span id="season-name"></span><small id="season-count"></small></button><p class="season-note" id="season-note" hidden></p></div></div>
+      <nav class="toolbar" aria-label="对局工具">
+        <button class="button quiet quick-toggle" id="turbo-button" type="button" aria-pressed="false" title="切换极速，也可长按空格">3× 极速</button>
+        <button class="button quiet quick-toggle" id="sound-button" type="button" aria-pressed="false" aria-label="静音"><span id="sound-icon" aria-hidden="true">♪</span> <span id="sound-text">音效</span></button>
+        <button class="button quiet" id="rules-button" type="button">玩法</button>
+        <button class="button" id="new-button" type="button">新对局</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap playfield">
+    <div class="stage">
+      <div class="layout">
+        <div class="board-area">
+          <section class="board" id="board" aria-label="潮湾市棋盘，点击格子查看详情">
+            <div class="center">
+              <img class="harbor-art" alt="" width="1448" height="1086" src="./assets/tidebay.jpg">
+              <div class="stage-atmosphere" aria-hidden="true"></div>
+              <canvas class="harbor-life" id="harbor-life" aria-hidden="true"></canvas>
+              <div class="stage-scene" id="stage-scene" aria-hidden="true"></div>
+              <div class="stage-offer" id="stage-offer" hidden></div>
+              <div class="harbor-label"><span id="map-emblem" aria-hidden="true">⚓</span><h1 id="map-title">潮湾港</h1></div>
+            </div>
+            <div class="piece-layer" id="piece-layer" aria-hidden="true"></div>
+            <div class="feedback-layer" id="feedback" aria-hidden="true"></div>
+          </section>
+        </div>
+        <aside class="sidebar" aria-label="对局面板">
+          <section class="panel action" aria-labelledby="turn-heading">
+            <div class="bankrupt-stamp" id="bankrupt-stamp" role="status" hidden><small id="bankrupt-name"></small><span>破产清算</span></div>
+            <div class="action-header"><h2 id="turn-heading"></h2><span class="chip" id="phase-label"></span></div>
+            <div class="dice-tray" id="dice" role="img" aria-label="尚未掷骰">
+              <div class="die" aria-hidden="true"></div><div class="die" aria-hidden="true"></div><span class="dice-total" id="dice-total" aria-hidden="true"></span>
+            </div>
+            <p class="turn-message" id="turn-message" aria-live="polite"></p>
+            <div class="event-bill" id="event-bill" role="status" hidden>
+              <span><strong id="bill-label"></strong><small id="bill-reason"></small></span><span class="bill-amount" id="bill-amount"></span>
+            </div>
+            <div class="action-buttons">
+              <button class="button primary main-action" id="main-action" type="button"></button>
+              <button class="button" id="secondary-action" type="button" hidden></button>
+              <button class="button quiet" id="assets-button" type="button">我的资产</button>
+            </div>
+            <div id="strategy-actions" class="strategy-actions"></div>
+            <div class="auto-row">
+              <button class="button quiet hand-toggle" id="hand-button" type="button" aria-controls="hand-shelf" aria-expanded="false">我的手牌 <span class="point-pill" id="point-wallet"></span></button>
+              <label class="switch"><input type="checkbox" id="auto-end" role="switch" checked>自动结束回合</label>
+            </div>
+          </section>
+          <section class="panel ranking" aria-labelledby="players-heading">
+            <div class="panel-heading"><h2 id="players-heading">资产榜</h2><small>按净资产排名</small></div>
+            <ol class="players" id="players"></ol>
+          </section>
+          <section class="panel journal" aria-labelledby="log-heading">
+            <div class="panel-heading"><h2 id="log-heading">对局日志</h2><button class="details-link" type="button" data-panel="history">查看全部</button></div>
+            <ul class="log" id="log" tabindex="0" aria-label="对局日志"></ul>
+          </section>
+          <nav class="insight-links" aria-label="对局信息">
+            <button class="button quiet" type="button" data-panel="ranking">资产榜</button>
+            <button class="button quiet" type="button" data-panel="history">对局日志</button>
+          </nav>
+          <section class="panel tile-inspector" id="tile-inspector" aria-labelledby="inspector-title" hidden>
+            <div class="inspector-head"><h2 id="inspector-title"></h2><button type="button" class="details-link" id="inspector-close" aria-label="关闭地块详情">关闭</button></div>
+            <p class="inspector-detail" id="inspector-detail"></p>
+            <p id="inspector-extra" hidden></p>
+            <div id="inspector-strategy" class="strategy-choice"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div id="mobile-dock"></div>
+  <div class="table-fx" id="table-fx" aria-hidden="true"></div>
+  <div class="dialogue-layer" id="dialogue" aria-live="polite"></div>
+  <div class="ledger-layer" id="ledger-fx" aria-hidden="true"></div>
+  <div class="hand-shelf" id="hand-shelf" role="region" aria-label="我的手牌" tabindex="-1" hidden></div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="dialog-head"><h2 id="modal-title"></h2><form method="dialog"><button class="button small quiet" type="submit">关闭</button></form></div>
+    <div class="dialog-body" id="modal-body"></div>
+  </dialog>
+  <dialog id="finale" class="finale" aria-labelledby="finale-title">
+    <div class="finale-inner">
+      <div class="finale-head"><h2 id="finale-title">地产霸主 · 终局盛典</h2><p id="finale-reason"></p></div>
+      <div class="podium" id="podium" aria-label="领奖台"></div>
+      <ol class="finale-others" id="finale-others" aria-label="其他选手"></ol>
+      <section id="finale-achievements" class="finale-achievements" aria-labelledby="medal-title"></section>
+      <p class="record-line finale-records" id="finale-records"></p>
+      <div class="finale-actions"><button class="button" id="return-board" type="button">回看棋盘</button><button class="button primary" id="play-again" type="button">再来一局</button></div>
+    </div>
+    <canvas class="finale-canvas" id="confetti" aria-hidden="true"></canvas>
+  </dialog>
+
+  <script type="module" src="./src/ui/main.js"></script>
+</body>
+</html>
